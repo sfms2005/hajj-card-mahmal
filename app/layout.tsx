@@ -1,0 +1,33 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import "./html2canvas-overrides.css";
+
+export const metadata: Metadata = {
+  title: {
+    default: "بطاقات الحج والعيد",
+    template: "%s | بطاقات الحج",
+  },
+  description: "بطاقات تهنئة أنيقة لمناسك الحج والعيد — تصاميم فاخرة بألوان هادئة",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="ar" dir="rtl" className="min-h-screen antialiased">
+      <body
+        className="min-h-screen antialiased text-[#152a45]"
+        style={{
+          backgroundColor: "#fdf2f4",
+          backgroundImage:
+            "linear-gradient(165deg, #fdf2f4 0%, #fbe2e8 42%, #fdeef2 100%)",
+          backgroundAttachment: "fixed",
+        }}
+      >
+        {children}
+      </body>
+    </html>
+  );
+}
